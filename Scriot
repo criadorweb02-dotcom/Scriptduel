@@ -1,0 +1,119 @@
+-- LocalScript
+
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+
+local speedOn = false
+local baseSpeed = 16
+local extraSpeed = 0
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Parent = player.PlayerGui
+gui.ResetOnSpawn = false
+
+-- Painel
+local panel = Instance.new("Frame")
+panel.Parent = gui
+panel.Size = UDim2.fromOffset(170, 200)
+panel.Position = UDim2.fromScale(0.78, 0.35)
+panel.BackgroundColor3 = Color3.fromRGB(32, 34, 40)
+panel.Active = true
+panel.Draggable = true
+panel.BorderSizePixel = 0
+
+Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 16)
+
+-- Título
+local title = Instance.new("TextLabel")
+title.Parent = panel
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Text = "SPEED"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.TextColor3 = Color3.new(1,1,1)
+title.BackgroundTransparency = 1
+
+-- Status
+local status = Instance.new("TextButton")
+status.Parent = panel
+status.Size = UDim2.fromOffset(100, 28)
+status.Position = UDim2.fromOffset(35, 45)
+status.Text = "OFF"
+status.Font = Enum.Font.GothamBold
+status.TextSize = 14
+status.BackgroundColor3 = Color3.fromRGB(45, 47, 55)
+status.TextColor3 = Color3.fromRGB(200,200,200)
+
+Instance.new("UICorner", status).CornerRadius = UDim.new(0, 10)
+
+-- Studs
+local studsText = Instance.new("TextLabel")
+studsText.Parent = panel
+studsText.Size = UDim2.new(1, 0, 0, 30)
+studsText.Position = UDim2.fromOffset(0, 85)
+studsText.Text = "0 studs"
+studsText.Font = Enum.Font.Gotham
+studsText.TextSize = 14
+studsText.TextColor3 = Color3.fromRGB(170,170,170)
+studsText.BackgroundTransparency = 1
+
+-- Botão -
+local minus = Instance.new("TextButton")
+minus.Parent = panel
+minus.Size = UDim2.fromOffset(45, 35)
+minus.Position = UDim2.fromOffset(30, 130)
+minus.Text = "-"
+minus.Font = Enum.Font.GothamBold
+minus.TextSize = 18
+minus.BackgroundColor3 = Color3.fromRGB(45,47,55)
+minus.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", minus)
+
+-- Botão +
+local plus = Instance.new("TextButton")
+plus.Parent = panel
+plus.Size = UDim2.fromOffset(45, 35)
+plus.Position = UDim2.fromOffset(95, 130)
+plus.Text = "+"
+plus.Font = Enum.Font.GothamBold
+plus.TextSize = 18
+plus.BackgroundColor3 = Color3.fromRGB(45,47,55)
+plus.TextColor3 = Color3.new(1,1,1)
+Instance.new("UICorner", plus)
+
+-- Atualizar UI
+local function update()
+	studsText.Text = extraSpeed .. " studs"
+
+	if speedOn then
+		status.Text = "ON"
+		status.TextColor3 = Color3.fromRGB(0, 200, 255)
+		humanoid.WalkSpeed = baseSpeed + extraSpeed
+	else
+		status.Text = "OFF"
+		status.TextColor3 = Color3.fromRGB(200,200,200)
+		humanoid.WalkSpeed = baseSpeed
+	end
+end
+
+-- Eventos
+status.MouseButton1Click:Connect(function()
+	speedOn = not speedOn
+	update()
+end)
+
+plus.MouseButton1Click:Connect(function()
+	extraSpeed += 5
+	update()
+end)
+
+minus.MouseButton1Click:Connect(function()
+	if extraSpeed > 0 then
+		extraSpeed -= 5
+	end
+	update()
+end)
+
+update()
